@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://01kqdyu2autg"]
+
+[ext_resource type="Script" uid="uid://bx3oitoy8it3x" path="res://LedgeDetector.gd" id="1_nwigg"]
+
+[node name="LedgeDetector" type="Node3D"]
+script = ExtResource("1_nwigg")
+
+[node name="UpRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.96998, 0)
+target_position = Vector3(2.08165e-12, 2.08165e-12, -0.924)
+
+[node name="DownRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74314, 0)
+target_position = Vector3(2.08165e-12, 2.08165e-12, -0.924)
+
+[node name="FloorRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -0.884604)
+target_position = Vector3(2.08165e-12, -2.4, 2.08165e-12)
+
+[node name="CanMoveRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.388879, 2.3, -0.885)
+target_position = Vector3(2.08165e-12, -1, 2.08165e-12)
+
+[node name="CanClimbRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -1.4)
+target_position = Vector3(2.08165e-12, -1, 2.08165e-12)
+
+[node name="HandPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86693, -0.553452)
+
+[node name="CanClimbHalfRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.21779, -0.694352)
