@@ -17,7 +17,8 @@ target_position = Vector3(2.08165e-12, 2.08165e-12, -0.924)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -0.884604)
 target_position = Vector3(2.08165e-12, -2.4, 2.08165e-12)
 
-[node name="FloorRay2" type="RayCast3D" parent="."]
+[node name="FloorRayInvert" type="RayCast3D" parent="."]
+editor_description = "不管放在哪里，都会初始化为FloorRay的相对位置"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.885)
 target_position = Vector3(0, 2.4, 0)
 

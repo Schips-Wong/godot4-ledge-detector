@@ -1,6 +1,13 @@
 extends Node3D
 class_name LedgeDetector
 
+func _ready() -> void:
+	print($FloorRayInvert.position) # Before Change
+	$FloorRayInvert.target_position.y = $FloorRay.target_position.y * -1.0
+	$FloorRayInvert.position = $FloorRay.position
+	$FloorRayInvert.position.y =  $FloorRay.position.y - $FloorRayInvert.target_position.y
+	print($FloorRayInvert.position) # After Change
+
 func enable():
 	$UpRay.enabled = true
 	$DownRay.enabled = true
@@ -53,8 +60,8 @@ func can_move(x_axis_value: float):
 
 func can_climb():
 	if $CanClimbRay.is_colliding():
-		if $FloorRay2.get_collider():
-			var is_same_body = ($CanClimbRay.get_collider() == $FloorRay2.get_collider())
+		if $FloorRayInvert.get_collider():
+			var is_same_body = ($CanClimbRay.get_collider() == $FloorRayInvert.get_collider())
 			return is_same_body
 		return true
 	return false
