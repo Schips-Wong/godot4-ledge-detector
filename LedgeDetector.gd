@@ -52,7 +52,13 @@ func can_move(x_axis_value: float):
 	return $CanMoveRay.is_colliding()
 
 func can_climb():
-	return $CanClimbRay.is_colliding()
+	if $CanClimbRay.is_colliding():
+		if $FloorRay2.get_collider():
+			var is_same_body = ($CanClimbRay.get_collider() == $FloorRay2.get_collider())
+			return is_same_body
+		return true
+	return false
+	#return $CanClimbRay.is_colliding()
 
 func can_climb_half():
 	return $CanClimbHalfRay.is_colliding()
